@@ -1,0 +1,106 @@
+% !TeX root = ./main.tex
+
+\sysusetup{
+  title                = {拼接几何内的低复杂度不可压缩流求解算法开发},
+  title*               = {Development of a Low-Complexity Incompressible Flow Solver in Composite Geometries},
+  author               = {廉嘉诚},
+  author*              = {Jiacheng Lian},
+  speciality           = {机械},
+  speciality*          = {Mechanical Engineering},
+  supervisor           = {陈玉惠~副教授},
+  supervisor*          = {Assoc. Prof. Yuhui Chen},
+  % practice-supervisor  = {XXX~教授, XXX~教授},
+  % practice-supervisor* = {Prof. XXX, Prof. XXX},
+  % date                 = {2017-05-01},  % 完成时间，默认为今日
+  % professional-type    = {专业学位类型},
+  % professional-type*   = {Professional degree type},
+   department           = {航空航天学院},  % 院系，本科生需要填写
+   student-id           = {23215566},  % 学号，本科生需要填写
+  % secret-level         = {秘密},     % 绝密|机密|秘密|控阅，注释本行则公开
+  % secret-level*        = {Secret},  % Top secret | Highly secret | Secret
+  % secret-year          = {10},      % 保密/控阅期限
+  % reviewer             = true,      % 声明页显示“评审专家签名”
+  %
+  % 数学字体
+  % math-style           = GB,  % 可选：GB, TeX, ISO
+  math-font            = xits,  % 可选：stix, xits, libertinus
+}
+
+%\renewcommand{\thefigure}{\thechapter-\arabic{figure}}% 将正文和目录的图片标题由x.x改为x-x，慎用
+%\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}% 将正文和目录的表格标题由x.x改为x-x，慎用
+%\renewcommand{\theequation}{\arabic{chapter}-\arabic{equation}}% 将正文的公式序号由(x.x)改为(x-x)，慎用
+
+% 加载宏包
+
+% 定理类环境宏包
+\usepackage{amsthm}
+
+% 中英文双标题
+\usepackage{bicaption}
+
+\makeatletter
+% --- 表格双语设置 ---
+\captionsetup[table][bi-first]{name=表}          % 第一语言：中文，加粗
+\captionsetup[table][bi-second]{name=Table, font=small} % 第二语言：英文，常规字号
+\captionsetup[table]{labelsep=quad}                      % 编号与标题间的间距（一个空格）
+% --- 图片双语设置 (顺便统一) ---
+\captionsetup[figure][bi-first]{name=图}
+\captionsetup[figure][bi-second]{name=Fig., font=small}
+\captionsetup[bi-second]{list=no} 
+\captionsetup[figure]{labelsep=quad}
+\setlength{\belowcaptionskip}{-0.5pt} % 减小图注下方的空白
+
+% 表注
+\usepackage{threeparttable}
+
+% 跨页表格
+\usepackage{longtable}
+
+% 算法
+\usepackage[ruled,linesnumbered]{algorithm2e}
+%\renewcommand{\thealgocf}{\arabic{chapter}-\arabic{algocf}}% 将算法标题由x.x改为x-x，慎用
+
+% SI 量和单位
+\usepackage{siunitx}
+
+% 参考文献使用 BibTeX + natbib 宏包
+% 顺序编码制
+\usepackage[sort]{natbib}
+\bibliographystyle{sysuthesis-numerical}
+
+% 著者-出版年制
+% \usepackage{natbib}
+% \bibliographystyle{sysuthesis-authoryear}
+
+% 参考文献使用 BibLaTeX 宏包
+% \usepackage[style=sysuthesis-numeric]{biblatex}
+% \usepackage[bibstyle=sysuthesis-numeric,citestyle=sysuthesis-inline]{biblatex}
+% \usepackage[style=sysuthesis-authoryear]{biblatex}
+% 声明 BibLaTeX 的数据库
+% \addbibresource{reference.bib}
+
+% 配置图片的默认目录
+\graphicspath{{figures/}}
+
+% 数学命令
+\makeatletter
+\newcommand\dif{%  % 微分符号
+  \mathop{}\!%
+  \ifsysu@math@style@TeX
+    d%
+  \else
+    \mathrm{d}%
+  \fi
+}
+\makeatother
+\newcommand\eu{{\symup{e}}}
+\newcommand\iu{{\symup{i}}}
+
+% 用于写文档的命令
+\DeclareRobustCommand\cs[1]{\texttt{\char`\\#1}}
+\DeclareRobustCommand\env[1]{\texttt{#1}}
+\DeclareRobustCommand\pkg[1]{\textsf{#1}}
+\DeclareRobustCommand\file[1]{\nolinkurl{#1}}
+
+% hyperref 宏包在最后调用
+\usepackage{hyperref}
